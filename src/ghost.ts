@@ -107,7 +107,7 @@ export class GhostAdminClient {
 
   async getPost(id: string): Promise<GhostPost> {
     if (!/^[0-9a-f]{24}$/i.test(id)) throw new Error(`記事の ID の形式が想定外です: ${id}`)
-    // Read through a filter instead of /posts/{id}/: on trap.jp the latter returns a cached, unrelated post.
+    // Read through a filter instead of /posts/{id}/: behind some caching proxies the latter returns an unrelated post.
     const res = await this.request<{ posts: GhostPost[] }>(
       'GET',
       `/posts/?filter=${encodeURIComponent(`id:${id}`)}&formats=mobiledoc,lexical,html&include=tags,authors&limit=1`,

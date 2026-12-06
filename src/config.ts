@@ -63,9 +63,9 @@ function parseInteger(value: string | undefined, fallback: number, name: string)
 
 /** Config needed by every command. Throws if a required variable is missing. */
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
-  const ghostSiteUrl = stripTrailingSlash(optional(env, 'GHOST_SITE_URL') ?? 'https://trap.jp')
+  const ghostSiteUrl = stripTrailingSlash(required(env, 'GHOST_SITE_URL'))
   return {
-    ghostAdminUrl: stripTrailingSlash(optional(env, 'GHOST_ADMIN_URL') ?? 'https://blog-admin.trap.jp'),
+    ghostAdminUrl: stripTrailingSlash(optional(env, 'GHOST_ADMIN_URL') ?? ghostSiteUrl),
     ghostSiteUrl,
     ghostStaffToken: required(env, 'GHOST_STAFF_TOKEN'),
     ghostAuthorSlug: required(env, 'GHOST_AUTHOR_SLUG'),

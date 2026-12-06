@@ -7,7 +7,7 @@ import { mobiledocToBlocks } from './mobiledoc.js'
 import { RichText } from './richtext.js'
 
 const warnings: string[] = []
-const ctx = makeConvertContext('https://trap.jp', (m) => warnings.push(m))
+const ctx = makeConvertContext('https://blog.example.com', (m) => warnings.push(m))
 
 describe('RichText', () => {
   it('uses UTF-8 byte offsets for facets', () => {
@@ -36,7 +36,7 @@ describe('markdownToBlocks', () => {
         { index: { byteStart: 0, byteEnd: 6 }, features: [{ $type: 'pub.leaflet.richtext.facet#bold' }] },
         {
           index: { byteStart: 9, byteEnd: 18 },
-          features: [{ $type: 'pub.leaflet.richtext.facet#link', uri: 'https://trap.jp/post/1/' }],
+          features: [{ $type: 'pub.leaflet.richtext.facet#link', uri: 'https://blog.example.com/post/1/' }],
         },
       ],
     })
@@ -68,7 +68,7 @@ describe('markdownToBlocks', () => {
     ])
     expect(blocks[1]).toEqual({
       $type: 'pub.leaflet.blocks.image',
-      image: { $pending: 'https://trap.jp/content/images/a.png' },
+      image: { $pending: 'https://blog.example.com/content/images/a.png' },
       alt: 'alt',
     })
   })
@@ -152,7 +152,7 @@ describe('mobiledocToBlocks', () => {
         children: [{ $type: 'pub.leaflet.blocks.unorderedList#listItem', content: { $type: 'pub.leaflet.blocks.text', plaintext: 'item' } }],
       },
       { $type: 'pub.leaflet.blocks.header', level: 2, plaintext: 'md' },
-      { $type: 'pub.leaflet.blocks.image', image: { $pending: 'https://trap.jp/content/images/x.jpg' } },
+      { $type: 'pub.leaflet.blocks.image', image: { $pending: 'https://blog.example.com/content/images/x.jpg' } },
       {
         $type: 'pub.leaflet.blocks.text',
         plaintext: 'cap',

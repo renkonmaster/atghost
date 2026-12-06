@@ -10,20 +10,20 @@ describe('tid', () => {
   })
 
   it('derives a stable, valid TID from a Ghost ObjectId', () => {
-    const a = tidFromGhostId('6b1145fe2e2a240001a64173')
+    const a = tidFromGhostId('6b10000a1a2b3c4d5e000001')
     expect(isTid(a)).toBe(true)
-    expect(tidFromGhostId('6b1145fe2e2a240001a64173')).toBe(a)
-    expect(tidFromGhostId('6b1145fe2e2a240001a64174')).not.toBe(a)
+    expect(tidFromGhostId('6b10000a1a2b3c4d5e000001')).toBe(a)
+    expect(tidFromGhostId('6b10000a1a2b3c4d5e000002')).not.toBe(a)
     // Ordered by creation time like normal TIDs.
-    expect(tidFromGhostId('68a3ce84a8a24d00017b32f3') < a).toBe(true)
+    expect(tidFromGhostId('68a00000aaaaaaaaaa000003') < a).toBe(true)
   })
 })
 
 describe('document helpers', () => {
   const post = {
-    id: '6b1145fe2e2a240001a64173',
+    id: '6b10000a1a2b3c4d5e000001',
     title: 't',
-    url: 'https://trap.jp/post/1/',
+    url: 'https://blog.example.com/post/1/',
     updated_at: '2026-01-01T00:00:00.000Z',
   } as unknown as GhostPost
 

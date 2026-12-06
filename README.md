@@ -2,14 +2,14 @@
 
 # ATGhost
 
-trap.jp（Ghost）に投稿した自分の記事を、自分のPDSに [Standard.site](https://standard.site) の記事として保存するツールです。
+Ghostのブログに投稿した自分の記事を、自分のPDSに [Standard.site](https://standard.site) の記事として保存するツールです。
 
 - レコードは `site.standard.document` です。本文は [Leaflet](https://leaflet.pub) の形式（`pub.leaflet.content`）で入れます。
 - 自分が作者に入っている公開済みの記事を、共著も含めて保存します。
 - 画像はすべてPDSにblobとしてアップロードします。1MBを超える画像はWebPに圧縮してからアップロードします。
-- Webhookは使えないので、`POLL_INTERVAL_SECONDS`（既定は60秒）ごとにtrap.jpを見に行きます。
-- trap.jpで記事が消えても、PDSのレコードは残します。
-- trap.jpの記事は読むだけで、書き換えません。
+- Webhookは使えないので、`POLL_INTERVAL_SECONDS`（既定は60秒）ごとにGhostを見に行きます。
+- Ghostで記事が消えても、PDSのレコードは残します。
+- Ghostの記事は読むだけで、書き換えません。
 
 ## 変換の決まり
 
@@ -32,8 +32,9 @@ trap.jp（Ghost）に投稿した自分の記事を、自分のPDSに [Standard.
    | 変数 | 内容 |
    |---|---|
    | `GHOST_STAFF_TOKEN` | Ghostの管理画面のプロフィールにあるStaff access token |
-   | `GHOST_AUTHOR_SLUG` | 自分の作者のslug（`https://trap.jp/author/<slug>/`） |
-   | `ATPROTO_HANDLE` | 自分のハンドル（例：`renkon.dev`） |
+   | `GHOST_SITE_URL` | ブログの公開URL |
+   | `GHOST_AUTHOR_SLUG` | 自分の作者のslug（`<GHOST_SITE_URL>/author/<slug>/`） |
+   | `ATPROTO_HANDLE` | 自分のハンドル（例：`alice.example.com`） |
    | `PUBLICATION_NAME` | Standard.siteのpublicationの名前 |
 
 2. PDSにログインします。表示されたURLをブラウザで開いて、許可してください。
@@ -91,5 +92,5 @@ PDSはトークンを更新するときに `PUBLIC_URL` のクライアントの
 
 - ループバック方式は、ログインの有効期限が短めです。ときどき `login` をやり直す必要があります。
 - レコードのrkeyはGhostのIDから毎回同じ値を作ります。`./data` を消しても、次の同期で同じレコードを上書きするだけです（ログインはやり直しになります）。
-- trap.jpで記事が消えたときは、ログに出します。PDSからも消すときは `delete` を使ってください。
-- trap.jpには `/.well-known/site.standard.publication` を置けないので、publicationの所有確認は通りません。
+- Ghostで記事が消えたときは、ログに出します。PDSからも消すときは `delete` を使ってください。
+- publicationの所有確認には、ブログのドメインで `/.well-known/site.standard.publication` を出す必要があります。このツールはそこまではしません。

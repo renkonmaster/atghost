@@ -112,7 +112,7 @@ export class Syncer {
       this.state.upsertPost({ ...known, goneAt: new Date().toISOString() })
       result.gone++
       log.warn(
-        `trap.jp から記事が見えなくなりました (${known.ghostId})。PDS のレコード ${known.uri} は残しています。` +
+        `Ghost から記事が見えなくなりました (${known.ghostId})。PDS のレコード ${known.uri} は残しています。` +
           `消すときは \`atghost delete ${known.ghostId}\` を実行してください`,
       )
     }

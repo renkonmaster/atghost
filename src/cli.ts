@@ -9,7 +9,7 @@ import { completeLogin, getAgent, isLoggedIn, login, startWebServer } from './oa
 import { State } from './state.js'
 import { Syncer } from './sync.js'
 
-const HELP = `atghost — trap.jp (Ghost) の自分の記事を、自分の PDS に standard.site の記事として保存します
+const HELP = `atghost — Ghost のブログに書いた自分の記事を、自分の PDS に standard.site の記事として保存します
 
 使い方:
   atghost login              OAuth で PDS にログインする

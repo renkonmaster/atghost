@@ -10,7 +10,7 @@ export interface PostState {
   updatedAt: string
   sourceHash: string
   syncedAt: string
-  /** Set when the post disappeared from trap.jp; the PDS record is kept. */
+  /** Set when the post disappeared from Ghost; the PDS record is kept. */
   goneAt: string | null
 }
 
