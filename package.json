@@ -1,0 +1,38 @@
+{
+  "name": "atghost",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sync your trap.jp (Ghost) posts into your atproto PDS as standard.site documents with Leaflet content",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "bin": {
+    "atghost": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsx src/cli.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@atproto/api": "^0.33.1",
+    "@atproto/jwk-jose": "^0.2.5",
+    "@atproto/oauth-client-node": "^0.5.24",
+    "hast-util-from-html": "^2.1.0",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "remark-parse": "^11.0.0",
+    "sharp": "^0.35.6",
+    "unified": "^11.0.5"
+  },
+  "devDependencies": {
+    "@types/hast": "^3.0.5",
+    "@types/mdast": "^4.0.4",
+    "@types/node": "^24.19.4",
+    "tsx": "^4.23.15",
+    "typescript": "5.9",
+    "vitest": "^5.1.2"
+  }
+}

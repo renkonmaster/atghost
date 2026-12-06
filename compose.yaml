@@ -1,0 +1,12 @@
+services:
+  atghost:
+    build: .
+    image: atghost:local
+    env_file: .env
+    volumes:
+      - ./data:/data
+    ports:
+      # ログイン用の HTTP サーバー（PUBLIC_URL を使う場合は Funnel などからここに届くようにする）
+      - "127.0.0.1:${OAUTH_CALLBACK_PORT:-8787}:${OAUTH_CALLBACK_PORT:-8787}"
+    restart: unless-stopped
+    command: ["run"]
