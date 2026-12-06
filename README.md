@@ -50,7 +50,13 @@ Ghostのブログに投稿した自分の記事を、自分のPDSに [Standard.s
    docker compose logs -f
    ```
 
-ログインの情報と同期の記録は `./data` に保存されます。
+ログインの情報と同期の記録は `./data` に保存されます。コンテナはUID 1000のユーザー（`node`）で動くので、`./data` はUID 1000が書き込めるようにしてください。
+
+保存した記事はLeafletで次のURLから読めます。
+
+```
+https://leaflet.pub/lish/<DID>/<publicationのrkey>/<記事のrkey>
+```
 
 ## コマンド
 
@@ -93,4 +99,4 @@ PDSはトークンを更新するときに `PUBLIC_URL` のクライアントの
 - ループバック方式は、ログインの有効期限が短めです。ときどき `login` をやり直す必要があります。
 - レコードのrkeyはGhostのIDから毎回同じ値を作ります。`./data` を消しても、次の同期で同じレコードを上書きするだけです（ログインはやり直しになります）。
 - Ghostで記事が消えたときは、ログに出します。PDSからも消すときは `delete` を使ってください。
-- publicationの所有確認には、ブログのドメインで `/.well-known/site.standard.publication` を出す必要があります。このツールはそこまではしません。
+- publicationの所有確認にはブログのドメインで `/.well-known/site.standard.publication` を出す必要があります。このツールはそこまではしません。
