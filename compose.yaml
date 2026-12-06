@@ -6,7 +6,7 @@ services:
     volumes:
       - ./data:/data
     ports:
-      # ログイン用の HTTP サーバー（PUBLIC_URL を使う場合は Funnel などからここに届くようにする）
+      # ログイン用の HTTP サーバー（PUBLIC_URL を使う場合は、公開URLからここに届くようにする）
       - "127.0.0.1:${OAUTH_CALLBACK_PORT:-8787}:${OAUTH_CALLBACK_PORT:-8787}"
     restart: unless-stopped
     command: ["run"]

@@ -21,7 +21,7 @@ const PRIVATE_JWK_KEY = 'oauth.privateJwk'
  *
  * - Loopback (default): a public "native" client. No hosting needed, but the
  *   browser must run on the same machine (redirect to http://127.0.0.1).
- * - Public URL (PUBLIC_URL set, e.g. Tailscale Funnel): a confidential web
+ * - Public URL (PUBLIC_URL set): a confidential web
  *   client. atghost itself serves the client metadata, its public key and the
  *   callback at PUBLIC_URL, so you can log in from any device, and sessions
  *   last longer. PUBLIC_URL must stay reachable while the session is in use.

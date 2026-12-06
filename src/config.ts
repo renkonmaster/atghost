@@ -18,7 +18,7 @@ export interface Config {
     callbackPort: number
     callbackHost: string
     scope: string
-    /** Public base URL (e.g. Tailscale Funnel) for the confidential web-client mode. */
+    /** Public HTTPS base URL for the confidential web-client mode. */
     publicUrl?: string
   }
 }

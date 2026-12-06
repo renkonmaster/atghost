@@ -77,20 +77,15 @@ node --env-file=.env dist/cli.js login
 node --env-file=.env dist/cli.js run
 ```
 
-## 別の端末からログインする（Tailscale Funnel）
+## 公開URLでログインする
 
 ふだんのログインは「ループバック」方式で、戻り先が `http://127.0.0.1` です。ブラウザとツールが同じPCにないと使えません。
 
-スマホなど別の端末からログインしたいときは、`PUBLIC_URL` を設定します。ツールは自分で、クライアントの情報（`/client-metadata.json`）、公開鍵（`/jwks.json`）、`/login`、`/callback` を出します。confidential clientという方式なので、ログインの有効期限も長くなります。
+サーバーで動かすときや、スマホなど別の端末からログインしたいときは、`PUBLIC_URL` を設定します。ツールは自分で、クライアントの情報（`/client-metadata.json`）、公開鍵（`/jwks.json`）、`/login`、`/callback` を出します。confidential clientという方式なので、ログインの有効期限も長くなります。
 
-1. Tailscale Funnelで、ツールのポートをインターネットに公開します。
-
-   ```sh
-   tailscale funnel --bg 8787
-   ```
-
-2. `.env` に `PUBLIC_URL=https://<マシン名>.<tailnet名>.ts.net` を足して、`docker compose up -d` で動かします。
-3. どの端末のブラウザでもよいので、`https://<マシン名>.<tailnet名>.ts.net/login` を開いて許可します。
+1. `https://` で始まる公開URLがツールのポート（`OAUTH_CALLBACK_PORT`、既定は8787）に届くようにします。
+2. `.env` に `PUBLIC_URL=<公開URL>` を足して、`docker compose up -d` で動かします。
+3. どの端末のブラウザでもよいので、`<公開URL>/login` を開いて許可します。
 
 PDSはトークンを更新するときに `PUBLIC_URL` のクライアントの情報を読みに来ることがあります。ログインを使い続けるあいだは、同じURLで `run` を動かしたままにしてください。
 
