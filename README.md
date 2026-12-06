@@ -1,5 +1,3 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
-
 # ATGhost
 
 Ghostのブログに投稿した自分の記事を、自分のPDSに [Standard.site](https://standard.site) の記事として保存するツールです。
