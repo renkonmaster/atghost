@@ -67,31 +67,3 @@ docker compose run --rm atghost preview <記事ID>  # 変換結果を表示す�
 docker compose run --rm atghost delete <記事ID|記事URL|rkey>  # PDSのレコードを消す
 docker compose run --rm atghost status         # 同期した記事の一覧
 ```
-
-Dockerを使わずに動かす場合は、Node.js 22.13以上で次のようにします。
-
-```sh
-npm ci
-npm run build
-node --env-file=.env dist/cli.js login
-node --env-file=.env dist/cli.js run
-```
-
-## 公開URLでログインする
-
-ふだんのログインは「ループバック」方式で、戻り先が `http://127.0.0.1` です。ブラウザとツールが同じPCにないと使えません。
-
-サーバーで動かすときや、スマホなど別の端末からログインしたいときは、`PUBLIC_URL` を設定します。ツールは自分で、クライアントの情報（`/client-metadata.json`）、公開鍵（`/jwks.json`）、`/login`、`/callback` を出します。confidential clientという方式なので、ログインの有効期限も長くなります。
-
-1. `https://` で始まる公開URLがツールのポート（`OAUTH_CALLBACK_PORT`、既定は8787）に届くようにします。
-2. `.env` に `PUBLIC_URL=<公開URL>` を足して、`docker compose up -d` で動かします。
-3. どの端末のブラウザでもよいので、`<公開URL>/login` を開いて許可します。
-
-PDSはトークンを更新するときに `PUBLIC_URL` のクライアントの情報を読みに来ることがあります。ログインを使い続けるあいだは、同じURLで `run` を動かしたままにしてください。
-
-## 知っておくこと
-
-- ループバック方式は、ログインの有効期限が短めです。ときどき `login` をやり直す必要があります。
-- レコードのrkeyはGhostのIDから毎回同じ値を作ります。`./data` を消しても、次の同期で同じレコードを上書きするだけです（ログインはやり直しになります）。
-- Ghostで記事が消えたときは、ログに出します。PDSからも消すときは `delete` を使ってください。
-- publicationの所有確認にはブログのドメインで `/.well-known/site.standard.publication` を出す必要があります。このツールはそこまではしません。
